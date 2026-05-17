@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>PawConnect – Find Your Forever Friend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">Paw<span>Connect</span></div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('adopt')">Adopt</a></li>
+            <li id="nav-community"><a href="#" onclick="showPage('social')">Community</a></li>
+            <li id="nav-messages"><a href="#" onclick="showPage('messages')">Messages</a></li>
+            <li id="nav-my-dashboard"><a href="#" onclick="showPage('dashboard')">My Dashboard</a></li>
+            <li id="nav-admin"><a href="#" onclick="showPage('admin')">Admin</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-ghost" onclick="openAuth('login')">Log in</button>
+            <button class="btn-primary" onclick="openAuth('register')">Join Free</button>
+        </div>
+    </nav>
+
+    <!-- Pages -->
+    <main>
+        <div id="page-home" class="page active">
+
+            <!-- HERO -->
+            <div class="hero">
+                <div class="hero-bg-shape"></div>
+                <div class="hero-left">
+                <div class="hero-badge">Bangladesh's #1 pet adoption platform</div>
+                <h1 class="hero-h1">Find Your<br><em>Forever</em><br>Friend.</h1>
+                <p class="hero-sub">PawConnect brings together loving adopters, trusted shelters, and pet owners in one safe, verified community. Every pet deserves a home.</p>
+                <div class="hero-ctas">
+                    <button class="btn-large" onclick="showPage('adopt')">Browse Pets 🐾</button>
+                    <button class="btn-outline-large" onclick="authToken ? openListPet() : openAuth('register')">List a Pet</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-label">Pets Adopted</div></div>
+                    <div class="stat-item"><div class="stat-num">180+</div><div class="stat-label">Shelters</div></div>
+                    <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Community</div></div>
+                </div>
+                </div>
+                <div class="hero-right">
+                <div class="hero-card-stack">
+                    <div class="pet-card-float">
+                    <div class="pet-img-placeholder">🐕</div>
+                    <div class="pet-card-info">
+                        <div class="pet-card-name">Bruno</div>
+                        <div class="pet-card-meta">Labrador · 2 yrs · Dhaka</div>
+                        <div class="pet-card-tag">✓ Vaccinated</div>
+                    </div>
+                    </div>
+                    <div class="pet-card-float">
+                    <div class="pet-img-placeholder">🐈</div>
+                    <div class="pet-card-info">
+                        <div class="pet-card-name">Luna</div>
+                        <div class="pet-card-meta">Persian · 1 yr · Chittagong</div>
+                        <div class="pet-card-tag">✓ Healthy</div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- HOW IT WORKS -->
+            <section>
+                <div class="section-label">Process</div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                <div>
+                    <div class="section-title">Adoption made<br>simple & safe.</div>
+                </div>
+                <p class="section-sub">Our structured workflow ensures every adoption is transparent, verified, and successful.</p>
+                </div>
+                <div class="how-grid">
+                <div class="how-step">
+                    <div class="step-num">01 —</div>
+                    <span class="step-icon">🔍</span>
+                    <div class="step-title">Browse & Filter</div>
+                    <div class="step-desc">Search by breed, age, location, health status, or urgency. Find the perfect match.</div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">02 —</div>
+                    <span class="step-icon">📋</span>
+                    <div class="step-title">Send Request</div>
+                    <div class="step-desc">Submit your adoption application with your profile and experience with pets.</div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">03 —</div>
+                    <span class="step-icon">💬</span>
+                    <div class="step-title">Chat & Interview</div>
+                    <div class="step-desc">Connect directly with the shelter or owner via real-time messaging to arrange a meet.</div>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">04 —</div>
+                    <span class="step-icon">🏡</span>
+                    <div class="step-title">Welcome Home</div>
+                    <div class="step-desc">Approval confirmed. Bring your new friend home and share your story with the community!</div>
+                </div>
+                </div>
+            </section>
+
+            <!-- FEATURED PETS -->
+            <section class="featured">
+                <div class="pets-header">
+                <div>
+                    <div class="section-label">Featured</div>
+                    <div class="section-title">Ready to be loved.</div>
+                </div>
+                <button class="btn-outline-large" onclick="showPage('adopt')">View All Pets →</button>
+                </div>
+                <div class="pets-grid" id="home-pets-grid"></div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="nav-logo">Paw<span>Connect</span></span>
+                    <p class="footer-desc">Bangladesh's most trusted pet adoption and community platform. Connecting hearts and paws since 2026.</p>
+                </div>
+                <div>
+                    <div class="footer-col-title">Platform</div>
+                    <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('adopt');return false;">Browse Pets</a></li>
+                    <li><a href="#" onclick="openListPet();return false;">List a Pet</a></li>
+                    <li><a href="#" onclick="showPage('adopt');return false;">Shelters</a></li>
+                    <li><a href="#" onclick="showPage('social');return false;">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-col-title">Support</div>
+                    <ul class="footer-links">
+                    <li><a href="#" onclick="showHowItWorks();return false;">How it Works</a></li>
+                    <li><a href="#" onclick="showFAQ();return false;">FAQs</a></li>
+                    <li><a href="#" onclick="showSafetyTips();return false;">Safety Tips</a></li>
+                    <li><a href="#" onclick="showContact();return false;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-col-title">Company</div>
+                    <ul class="footer-links">
+                    <li><a href="#" onclick="showAbout();return false;">About Us</a></li>
+                    <li><a href="#" onclick="showBlog();return false;">Blog</a></li>
+                    <li><a href="#" onclick="showPrivacy();return false;">Privacy</a></li>
+                    <li><a href="#" onclick="showTerms();return false;">Terms</a></li>
+                    </ul>
+                </div>
+                </div>
+                <div class="footer-bottom">
+                <span>© 2026 PawConnect. Made with ❤️ for animals.</span>
+                <span>🇧🇩 Bangladesh</span>
+                </div>
+            </footer>
+        </div>
+
+        <div id="page-adopt" class="page">
+            <div class="adopt-header">
+                <div class="section-label">Adoption Centre</div>
+                <div class="section-title" style="color:white;">Find your match.</div>
+                <p class="section-sub">Every pet listed is verified and waiting for a forever home.</p>
+                <div class="search-bar-wrap">
+                <input class="search-input" id="search-input" type="text" placeholder="Search by name, breed..." oninput="filterPets()">
+                <select class="filter-select" id="filter-type" onchange="filterPets()">
+                    <option value="">All Animals</option>
+                    <option value="Dog">🐕 Dogs</option>
+                    <option value="Cat">🐈 Cats</option>
+                    <option value="Rabbit">🐇 Rabbits</option>
+                    <option value="Bird">🦜 Birds</option>
+                </select>
+                <select class="filter-select" id="filter-age" onchange="filterPets()">
+                    <option value="">Any Age</option>
+                    <option value="puppy">Puppy / Kitten</option>
+                    <option value="young">Young (1–3 yrs)</option>
+                    <option value="adult">Adult (3–7 yrs)</option>
+                    <option value="senior">Senior (7+ yrs)</option>
+                </select>
+                <select class="filter-select" id="filter-status" onchange="filterPets()">
+                    <option value="">Any Status</option>
+                    <option value="Available">Available</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+                <button class="btn-search" onclick="filterPets()">Search</button>
+                </div>
+            </div>
+            <div class="adopt-content">
+                <div class="results-meta">
+                <div class="results-count"><strong id="results-count">0</strong> pets found</div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <button class="btn-ghost" style="padding:6px 16px;font-size:0.82rem;" onclick="loadPets()">↻ Refresh</button>
+                    <button class="btn-primary" id="btn-list-pet" style="padding:6px 16px;font-size:0.82rem;display:none;" onclick="openListPet()">+ List a Pet</button>
+                </div>
+                </div>
+                <div class="adopt-grid" id="adopt-grid"></div>
+            </div>
+        </div>
+
+        <div id="page-social" class="page">
+            <div class="social-layout">
+                <!-- Left sidebar -->
+                <div class="social-sidebar-left">
+                <div class="profile-card">
+                    <div class="profile-avatar" id="sidebar-avatar" onclick="if(currentUser) openProfile(currentUser._id)" style="cursor:pointer;">👤</div>
+                    <div class="profile-name" id="sidebar-name">You</div>
+                    <div class="profile-role" id="sidebar-role">Pet Adopter</div>
+                    <div class="profile-stats">
+                    <div class="p-stat"><div class="p-stat-num" id="sidebar-following">—</div><div class="p-stat-label">Following</div></div>
+                    <div class="p-stat"><div class="p-stat-num" id="sidebar-followers">—</div><div class="p-stat-label">Followers</div></div>
+                    </div>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="filterFeed('all',this);return false;">🏠 Home Feed</a></li>
+                    <li><a href="#" onclick="filterFeed('stories',this);return false;">🐾 Adoption Stories</a></li>
+                    <li><a href="#" onclick="filterFeed('shelters',this);return false;">🏥 Shelters</a></li>
+                    <li><a href="#" onclick="filterFeed('photos',this);return false;">📸 Pet Photos</a></li>
+                    <li><a href="#" onclick="filterFeed('discussions',this);return false;">💬 Discussions</a></li>
+                    <li><a href="#" onclick="filterFeed('saved',this);return false;">🔖 Saved Posts</a></li>
+                </ul>
+                <ul class="sidebar-menu">
+                    <li><a href="#" onclick="showPage('messages');return false;">💌 Messages</a></li>
+                    <li><a href="#" onclick="showPage('admin');return false;">📊 Dashboard</a></li>
+                </ul>
+                </div>
+
+                <!-- Feed -->
+                <div class="social-feed">
+                <div class="post-composer">
+                    <div class="composer-row">
+                    <div class="composer-avatar">👤</div>
+                    <textarea class="composer-input" id="new-post-text" placeholder="Share a pet story, photo, or adoption update..."></textarea>
+                    </div>
+                    <div class="composer-actions">
+                    <div class="composer-icons">
+                        <button class="icon-btn" title="Photo">📷</button>
+                        <button class="icon-btn" title="Pet tag">🐾</button>
+                        <button class="icon-btn" title="Location">📍</button>
+                    </div>
+                    <button class="btn-post" onclick="submitPost()">Post</button>
+                    </div>
+                </div>
+                <div id="feed-posts"></div>
+                </div>
+
+                <!-- Right sidebar -->
+                <div class="social-sidebar-right">
+                <div class="suggestions-card">
+                    <div class="card-title">Shelters to Follow</div>
+                    <div id="shelter-suggestions"></div>
+                </div>
+                <div class="suggestions-card">
+                    <div class="card-title">Trending Tags</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <span class="tag" style="cursor:pointer;">#AdoptDontShop</span>
+                    <span class="tag" style="cursor:pointer;">#DhakaPets</span>
+                    <span class="tag" style="cursor:pointer;">#RescueDog</span>
+                    <span class="tag" style="cursor:pointer;">#ForeverHome</span>
+                    <span class="tag" style="cursor:pointer;">#PawConnect</span>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-messages" class="page">
+            <div class="messages-layout">
+                <div class="conversations-list">
+                <div class="conv-header">
+                    <div class="conv-header-title">Messages</div>
+                    <input class="conv-search" type="text" placeholder="Search conversations...">
+                </div>
+                <div id="conversations-list"></div>
+                </div>
+                <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-header-avatar">🏥</div>
+                    <div class="chat-header-info">
+                    <div class="chat-header-name">Dhaka Animal Shelter</div>
+                    <div class="chat-header-status">● Online</div>
+                    </div>
+                    <div class="chat-header-actions">
+                    <button class="icon-btn">📞</button>
+                    <button class="icon-btn">🐾</button>
+                    <button class="icon-btn">⋯</button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages"></div>
+                <div class="chat-input-area">
+                    <textarea class="chat-input" id="chat-input" placeholder="Type a message..." rows="1" onkeydown="handleChatKey(event)"></textarea>
+                    <button class="btn-send" onclick="sendMessage()">➤</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-admin" class="page">
+            <div class="admin-layout">
+                <div class="admin-sidebar">
+                    <div class="admin-logo">Paw<span>Connect</span><br><span style="font-family:'DM Sans';font-size:0.68rem;color:rgba(255,255,255,0.3);font-weight:400;letter-spacing:1.5px;">ADMIN PANEL</span></div>
+                    <ul class="admin-nav">
+                        <li><a href="#" data-view="overview"      class="active" onclick="showAdminSection('overview',this);return false;">📊 Overview</a></li>
+                        <li><a href="#" data-view="users"                        onclick="showAdminSection('users',this);return false;">👥 Users</a></li>
+                        <li><a href="#" data-view="pets"                         onclick="showAdminSection('pets',this);return false;">🐾 Pets</a></li>
+                        <li><a href="#" data-view="adoptions"                    onclick="showAdminSection('adoptions',this);return false;">📋 Adoptions</a></li>
+                        <li><a href="#" data-view="reports"                      onclick="showAdminSection('reports',this);return false;">💬 Reports</a></li>
+                        <li><a href="#" data-view="shelters"                     onclick="showAdminSection('shelters',this);return false;">🏥 Shelters</a></li>
+                        <li><a href="#" data-view="announcements"                onclick="showAdminSection('announcements',this);return false;">📢 Announcements</a></li>
+                        <li><a href="#" data-view="settings"  style="margin-top:32px;" onclick="showAdminSection('settings',this);return false;">⚙️ Settings</a></li>
+                    </ul>
+                </div>
+                <div class="admin-main">
+                    <div class="admin-top">
+                        <div class="admin-page-title" id="admin-page-title">Overview</div>
+                        <div style="font-size:0.82rem;color:var(--mid);">Today, <span id="admin-date"></span></div>
+                    </div>
+                    <div id="admin-content">
+                        <div class="admin-loading">Loading…</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-dashboard" class="page">
+            <div class="dashboard-wrap" id="dashboard-content">
+                <div class="admin-loading">Loading your dashboard…</div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="pet-modal">
+            <div class="modal">
+                <div class="modal-img" id="modal-pet-img" style="background:linear-gradient(135deg,#FDE8C8,#F5D4A0);">🐕</div>
+                <div class="modal-body">
+                    <div class="modal-title" id="modal-pet-name">Bruno</div>
+                    <div class="modal-meta" id="modal-pet-meta">Labrador · Male · 2 years · Dhaka</div>
+                    <div class="modal-section-title">About</div>
+                    <div class="modal-desc" id="modal-pet-desc">Bruno is a playful and affectionate Labrador who loves long walks and cuddles. He's great with children and other dogs.</div>
+                    <div class="modal-section-title">Health Status</div>
+                    <div class="health-tags" id="modal-health-tags"></div>
+                    <div class="modal-section-title">Shelter</div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+                        <div class="shelter-avatar" style="width:36px;height:36px;font-size:1.1rem;">🏥</div>
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem;" id="modal-shelter-name">Dhaka Animal Rescue</div>
+                            <div style="font-size:0.78rem;color:var(--light);">Verified Shelter ✓</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-adopt-big" onclick="openAdoptForm()">Apply to Adopt 🐾</button>
+                    <button class="btn-close-modal" onclick="closeModal('pet-modal')">✕</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="adopt-form-modal">
+            <div class="modal">
+                <div class="modal-body">
+                    <div class="modal-title">Adoption Request</div>
+                    <div class="modal-meta" style="margin-bottom:24px;">Tell us about yourself. The shelter will review your application.</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input class="form-input" type="text" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input class="form-input" type="tel" placeholder="+880 ...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Living Situation</label>
+                        <select class="form-select-el">
+                            <option>Apartment (with balcony)</option>
+                            <option>Apartment (no balcony)</option>
+                            <option>House with garden</option>
+                            <option>House with yard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Previous Pet Experience</label>
+                        <select class="form-select-el">
+                            <option>First time owner</option>
+                            <option>Had pets before</option>
+                            <option>Current pet owner</option>
+                            <option>Professional experience</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Why do you want to adopt?</label>
+                        <textarea class="form-textarea" placeholder="Tell us your story..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-adopt-big" onclick="submitAdoption()">Submit Application ✓</button>
+                        <button class="btn-close-modal" onclick="closeModal('adopt-form-modal')">✕</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="auth-modal">
+            <div class="modal">
+                <div class="modal-body">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
+                        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Sign Up</button>
+                    </div>
+                    <!-- Login form -->
+                    <div id="form-login">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input class="form-input" type="email" placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input class="form-input" type="password" placeholder="••••••••">
+                        </div>
+                        <button class="btn-adopt-big" style="width:100%;margin-top:8px;" onclick="doLogin()">Log In →</button>
+                        <div style="text-align:center;margin-top:16px;font-size:0.82rem;color:var(--light);">Forgot password? <a href="#" style="color:var(--amber-deep);">Reset</a></div>
+                    </div>
+                    <!-- Register form -->
+                    <div id="form-register" style="display:none;">
+                        <div class="modal-section-title">I am a...</div>
+                        <div class="role-selector">
+                            <button class="role-option selected" onclick="selectRole(this,'Adopter')">🏠 Adopter</button>
+                            <button class="role-option" onclick="selectRole(this,'Shelter')">🏥 Shelter / NGO</button>
+                            <button class="role-option" onclick="selectRole(this,'Owner')">👤 Pet Owner</button>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input class="form-input" type="text" placeholder="Aryan">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input class="form-input" type="text" placeholder="Hassan">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input class="form-input" type="email" placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input class="form-input" type="password" placeholder="At least 8 characters">
+                        </div>
+                        <button class="btn-adopt-big" style="width:100%;margin-top:8px;" onclick="doRegister()">Create Account →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Profile Modal -->
+        <div class="modal-overlay" id="profile-modal">
+            <div class="modal" style="max-width:480px;">
+                <button class="btn-close-modal" onclick="closeModal('profile-modal')" style="position:absolute;top:16px;right:16px;z-index:1;">✕</button>
+                <div class="modal-body" style="padding:32px;">
+                    <div style="text-align:center;padding-bottom:20px;">
+                        <div style="font-size:3.5rem;margin-bottom:12px;" id="profile-modal-avatar">👤</div>
+                        <div style="font-size:1.25rem;font-weight:700;" id="profile-modal-name">Loading…</div>
+                        <div style="font-size:0.82rem;color:var(--light);margin-top:4px;" id="profile-modal-role"></div>
+                        <div style="font-size:0.88rem;color:var(--mid);margin-top:10px;line-height:1.5;" id="profile-modal-bio"></div>
+                    </div>
+                    <div style="display:flex;justify-content:center;gap:40px;border-top:1px solid var(--warm);border-bottom:1px solid var(--warm);padding:16px 0;margin-bottom:20px;">
+                        <div style="text-align:center;"><div style="font-weight:700;font-size:1.1rem;" id="profile-modal-followers">—</div><div style="font-size:0.75rem;color:var(--light);margin-top:2px;">Followers</div></div>
+                        <div style="text-align:center;"><div style="font-weight:700;font-size:1.1rem;" id="profile-modal-following">—</div><div style="font-size:0.75rem;color:var(--light);margin-top:2px;">Following</div></div>
+                        <div style="text-align:center;"><div style="font-weight:700;font-size:1.1rem;" id="profile-modal-posts-count">—</div><div style="font-size:0.75rem;color:var(--light);margin-top:2px;">Posts</div></div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-bottom:24px;" id="profile-modal-actions"></div>
+                    <div id="profile-modal-posts-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Modal -->
+        <div class="modal-overlay" id="comments-modal">
+            <div class="modal" style="max-width:520px;">
+                <button class="btn-close-modal" onclick="closeModal('comments-modal')" style="position:absolute;top:16px;right:16px;z-index:1;">✕</button>
+                <div class="modal-body" style="padding:32px;">
+                    <div class="modal-title" style="margin-bottom:20px;">Comments</div>
+                    <div id="comments-list" style="max-height:340px;overflow-y:auto;margin-bottom:20px;"></div>
+                    <div style="display:flex;gap:10px;align-items:flex-end;border-top:1px solid var(--warm);padding-top:16px;">
+                        <textarea class="chat-input" id="comment-input" placeholder="Write a comment…" rows="2" style="flex:1;font-family:inherit;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitComment();}"></textarea>
+                        <button class="btn-send" onclick="submitComment()">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- List a Pet Modal -->
+        <div class="modal-overlay" id="list-pet-modal">
+            <div class="modal" style="max-width:540px;max-height:90vh;overflow-y:auto;">
+                <button class="btn-close-modal" onclick="closeModal('list-pet-modal')" style="position:absolute;top:16px;right:16px;z-index:1;">✕</button>
+                <div class="modal-body" style="padding:32px;">
+                    <div class="modal-title">List a Pet for Adoption</div>
+                    <div class="modal-meta" style="margin-bottom:24px;">Your listing goes live immediately after publishing.</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Pet Name *</label>
+                            <input class="form-input" id="list-pet-name" type="text" placeholder="e.g. Bruno">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Type *</label>
+                            <select class="form-select-el" id="list-pet-type">
+                                <option value="">Select type</option>
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                                <option value="rabbit">Rabbit</option>
+                                <option value="bird">Bird</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Breed</label>
+                            <input class="form-input" id="list-pet-breed" type="text" placeholder="e.g. Labrador">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Age (months)</label>
+                            <input class="form-input" id="list-pet-age" type="number" placeholder="e.g. 24" min="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Sex</label>
+                            <select class="form-select-el" id="list-pet-sex">
+                                <option value="unknown">Unknown</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Location *</label>
+                            <input class="form-input" id="list-pet-location" type="text" placeholder="e.g. Dhaka">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" id="list-pet-desc" placeholder="Tell adopters about this pet…"></textarea>
+                    </div>
+                    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px;">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="list-pet-vaccinated"> Vaccinated</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="list-pet-neutered"> Neutered/Spayed</label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="list-pet-urgent"> Mark as Urgent</label>
+                    </div>
+                    <button class="btn-adopt-big" style="width:100%;" onclick="submitListPet()">Publish Listing 🐾</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Modal (footer links: About, FAQ, Privacy, Terms, etc.) -->
+        <div class="modal-overlay" id="info-modal">
+            <div class="modal" style="max-width:520px;">
+                <button class="btn-close-modal" onclick="closeModal('info-modal')" style="position:absolute;top:16px;right:16px;z-index:1;">✕</button>
+                <div class="modal-body" style="padding:32px;">
+                    <div class="modal-title" id="info-modal-title"></div>
+                    <div id="info-modal-body" style="margin-top:16px;line-height:1.75;color:var(--mid);font-size:0.9rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"><span id="toast-icon">✅</span><span id="toast-msg">Done!</span></div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/pages.js"></script>
+</body>
+</html>
